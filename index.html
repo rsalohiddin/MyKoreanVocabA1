@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MyIelts7 — SNU Korean Comprehensive</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+  :root {
+    --bg: #06060c;
+    --card-bg: rgba(25, 25, 35, 0.6);
+    --border: rgba(255, 255, 255, 0.08);
+    --text: #ffffff;
+    --muted: #8e8e9f;
+    --success: #51cf66;
+    
+    /* Premium Topic Colors */
+    --c-salom: #ff6b6b;
+    --c-davlat: #4dadf7;
+    --c-shaxs: #37b24d;
+    --c-talim: #fcc419;
+    --c-joy: #9c36b5;
+    --c-vaqt: #f06595;
+    --c-feal: #ff922b;
+    --c-sifat: #20c997;
+    --c-havo: #5c7cfa;
+    --c-xarid: #ae3ec9;
+    --c-rasm: #00bac7;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    min-height: 100vh;
+    padding: 20px 16px 40px;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  body::before, body::after {
+    content: '';
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(124,111,224,0.12) 0%, rgba(0,0,0,0) 70%);
+    z-index: -1;
+    filter: blur(50px);
+    pointer-events: none;
+  }
+  body::before { top: -60px; left: -60px; }
+  body::after { bottom: 120px; right: -60px; }
+
+  header {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  header h1 {
+    font-size: 24px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #fff 40%, #7c6fe0);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  header p { font-size: 13px; color: var(--muted); margin-top: 4px; }
+
+  .gamification-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    backdrop-filter: blur(10px);
+  }
+  .streak-zone {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 700;
+    font-size: 14px;
+    color: #ff922b;
+  }
+  .progress-zone {
+    flex-grow: 1;
+    margin: 0 20px;
+  }
+  .progress-txt {
+    font-size: 11px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 4px;
+    font-weight: 600;
+  }
+  .progress-txt span { color: var(--text); }
+  .progress-bg {
+    width: 100%;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.02);
+  }
+  .progress-fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #7c6fe0, #9c36b5);
+    border-radius: 10px;
+    transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 4px 0 12px;
+    margin-bottom: 16px;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  
+  .tab {
+    flex-shrink: 0;
+    padding: 8px 16px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    transition: all 0.3s ease;
+  }
+  .tab.active {
+    background: var(--text);
+    color: var(--bg);
+    border-color: var(--text);
+    box-shadow: 0 4px 15px rgba(255,255,255,0.12);
+  }
+  .tab:hover:not(.active) {
+    border-color: rgba(255,255,255,0.2);
+    color: var(--text);
+  }
+
+  .search-wrap { position: relative; margin-bottom: 16px; }
+  .search-wrap input {
+    width: 100%;
+    padding: 13px 16px 13px 42px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    color: #fff;
+    font-size: 14px;
+    outline: none;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s;
+  }
+  .search-wrap input:focus {
+    border-color: rgba(124, 111, 224, 0.6);
+    background: rgba(255,255,255,0.06);
+    box-shadow: 0 0 20px rgba(124, 111, 224, 0.1);
+  }
+  .search-icon { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--muted); }
+
+  .stats { font-size: 13px; color: var(--muted); margin-bottom: 16px; padding-left: 4px; }
+  .stats span { color: #7c6fe0; font-weight: 600; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 12px;
+    perspective: 1200px;
+  }
+
+  .card-container {
+    height: 155px;
+    cursor: pointer;
+    perspective: 1200px;
+  }
+
+  .card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-style: preserve-3d;
+  }
+
+  .card-container.flipped .card-inner {
+    transform: rotateY(180deg);
+  }
+
+  .card-front, .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    border-radius: 18px;
+    border: 1px solid var(--border);
+    padding: 16px 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    backdrop-filter: blur(15px);
+    background: linear-gradient(135deg, rgba(25,25,35,0.45), rgba(15,15,22,0.65));
+    transition: border-color 0.3s;
+  }
+
+  .card-container:hover .card-front {
+    border-color: var(--color-theme);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  }
+
+  .card-back {
+    background: linear-gradient(135deg, rgba(20,20,30,0.9), rgba(10,10,15,0.95));
+    transform: rotateY(180deg);
+    text-align: left;
+    border-color: rgba(255,255,255,0.15);
+  }
+
+  .korean {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 21px;
+    font-weight: 700;
+    color: #fff;
+    margin-top: 12px;
+    letter-spacing: -0.5px;
+  }
+
+  .romanize { font-size: 11px; font-weight: 600; color: var(--color-theme); margin-bottom: 5px; }
+  .meaning-en { font-size: 13px; color: #fff; opacity: 0.95; font-weight: 600; }
+  .meaning-uz { font-size: 13px; color: var(--success); margin-top: 3px; font-weight: 600; }
+
+  .topic-badge {
+    font-size: 9px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.04);
+    color: var(--color-theme);
+    border: 1px solid rgba(255,255,255,0.02);
+    align-self: flex-start;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+  }
+
+  .sound-btn {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255,255,255,0.1);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    color: #fff;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    z-index: 10;
+  }
+  .sound-btn:hover { 
+    background: var(--text); 
+    color: var(--bg);
+    transform: scale(1.1);
+  }
+
+  .hint-click { font-size: 11px; color: var(--muted); opacity: 0.5; font-weight: 500; }
+  .hint { text-align: center; margin-top: 24px; color: var(--muted); font-size: 12px; opacity: 0.7; }
+  .empty { text-align: center; color: var(--muted); padding: 50px 0; font-size: 14px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🇰🇷 MyIelts7 — SNU Korean Comprehensive</h1>
+  <p>3D Interaction · Audio Pronunciation · Smart Gamification Tizimi</p>
+</header>
+
+<div class="gamification-bar">
+  <div class="streak-zone">🔥 <span id="streak-count">1</span> Day Streak</div>
+  <div class="progress-zone">
+    <div class="progress-txt">Vocabulary Progress <span id="progress-stats">0/0</span></div>
+    <div class="progress-bg"><div class="progress-fill" id="progress-fill"></div></div>
+  </div>
+</div>
+
+<div class="tabs" id="tabs"></div>
+
+<div class="search-wrap">
+  <span class="search-icon">🔍</span>
+  <input type="text" id="search" placeholder="Search Korean, Uzbek, or English words...">
+</div>
+
+<div class="stats" id="stats"></div>
+<div class="grid" id="grid"></div>
+<p class="hint">💡 Click on any card → Flips with 3D animation and shows the audio pronunciation option</p>
+
+<script>
+const topicColors = {
+  "Greetings": "var(--c-salom)",
+  "Countries": "var(--c-davlat)",
+  "Jobs & Identity": "var(--c-shaxs)",
+  "Education": "var(--c-talim)",
+  "Places & Transport": "var(--c-joy)",
+  "Time & Calendar": "var(--c-vaqt)",
+  "Verbs": "var(--c-feal)",
+  "Adjectives": "var(--c-sifat)",
+  "Weather & Seasons": "var(--c-havo)",
+  "Shopping & Food": "var(--c-xarid)",
+  "Photo Vocabulary": "var(--c-rasm)"
+};
+
+const vocab = [
+  // 1. Greetings
+  { kr: "안녕하세요", rom: "annyeonghaseyo", en: "Hello", uz: "Salom (rasmiy)", topic: "Greetings" },
+  { kr: "안녕히 가세요", rom: "annyeonghi gaseyo", en: "Goodbye (to one leaving)", uz: "Xayr (ketayotganga)", topic: "Greetings" },
+  { kr: "안녕히 계세요", rom: "annyeonghi gyeseyo", en: "Goodbye (to one staying)", uz: "Xayr (qolayotganga)", topic: "Greetings" },
+  { kr: "감사합니다", rom: "gamsahamnida", en: "Thank you", uz: "Rahmat", topic: "Greetings" },
+  { kr: "죄송합니다", rom: "joesonghamnida", en: "I'm sorry", uz: "Kechirasiz", topic: "Greetings" },
+  { kr: "괜찮아요", rom: "gwaenchanayo", en: "It's okay", uz: "Hechqisi yo'q / Yaxshi", topic: "Greetings" },
+  { kr: "네", rom: "ne", en: "Yes", uz: "Ha", topic: "Greetings" },
+  { kr: "아니요", rom: "aniyo", en: "No", uz: "Yo'q", topic: "Greetings" },
+  { kr: "처음 뵙겠습니다", rom: "cheoeum boepgesseumnida", en: "Nice to meet you (first time)", uz: "Tanishganimdan xursandman (ilk bor)", topic: "Greetings" },
+  { kr: "반갑습니다", rom: "bangapseumnida", en: "Nice to meet you", uz: "Uchrashganimdan xursandman", topic: "Greetings" },
+  { kr: "잘 부탁드립니다", rom: "jal butakdeurimnida", en: "Please look after me", uz: "Yaxshi munosabatda bo'lamiz", topic: "Greetings" },
+  { kr: "실례합니다", rom: "sillyehamnida", en: "Excuse me", uz: "Beovta qilganim uchun uzr", topic: "Greetings" },
+  { kr: "환영합니다", rom: "hwanyeonghamnida", en: "Welcome", uz: "Xush kelibsiz", topic: "Greetings" },
+  { kr: "수고하셨습니다", rom: "sugohasyeosseumnida", en: "Thank you for your hard work", uz: "Mehnatingizga rozi bo'ling (rahmat)", topic: "Greetings" },
+  { kr: "또 만나요", rom: "tto mannayo", en: "See you again", uz: "Yana ko'rishguncha", topic: "Greetings" },
+
+  // 2. Countries
+  { kr: "우즈베키스탄", rom: "ujeubekiseutan", en: "Uzbekistan", uz: "O'zbekiston", topic: "Countries" },
+  { kr: "한국", rom: "hanguk", en: "South Korea", uz: "Janubiy Koreya", topic: "Countries" },
+  { kr: "미국", rom: "miguk", en: "USA", uz: "AQSh", topic: "Countries" },
+  { kr: "중국", rom: "jungguk", en: "China", uz: "Xitoy", topic: "Countries" },
+  { kr: "일본", rom: "ilbon", en: "Japan", uz: "Yaponiya", topic: "Countries" },
+  { kr: "영국", rom: "yeongguk", en: "UK / England", uz: "Angliya / Buyuk Britaniya", topic: "Countries" },
+  { kr: "러시아", rom: "reosia", en: "Russia", uz: "Rossiya", topic: "Countries" },
+  { kr: "독일", rom: "dogil", en: "Germany", uz: "Germaniya", topic: "Countries" },
+  { kr: "프랑스", rom: "peurangseu", en: "France", uz: "Fransiya", topic: "Countries" },
+  { kr: "호주", rom: "hoju", en: "Australia", uz: "Avstraliya", topic: "Countries" },
+  { kr: "캐나다", rom: "kaenada", en: "Canada", uz: "Kanada", topic: "Countries" },
+  { kr: "베트남", rom: "beteunam", en: "Vietnam", uz: "Vyetnam", topic: "Countries" },
+  { kr: "태국", rom: "taeguk", en: "Thailand", uz: "Tailand", topic: "Countries" },
+  { kr: "인도", rom: "indo", en: "India", uz: "Hindiston", topic: "Countries" },
+  { kr: "카자흐스탄", rom: "kajahauseutan", en: "Kazakhstan", uz: "Qozog'iston", topic: "Countries" },
+  { kr: "튀르키예", rom: "twieurakiye", en: "Turkey", uz: "Turkiya", topic: "Countries" },
+  { kr: "사람", rom: "saram", en: "Person / Citizen", uz: "Inson / Odam", topic: "Countries" },
+  { kr: "어느 나라", rom: "eoneu nara", en: "Which country", uz: "Qaysi davlat", topic: "Countries" },
+
+  // 3. Jobs & Identity
+  { kr: "저", rom: "jeo", en: "I (formal)", uz: "Men (rasmiy)", topic: "Jobs & Identity" },
+  { kr: "나", rom: "na", en: "I (informal)", uz: "Men (norasmiy)", topic: "Jobs & Identity" },
+  { kr: "이름", rom: "ireum", en: "Name", uz: "Ism", topic: "Jobs & Identity" },
+  { kr: "나이", rom: "nai", en: "Age", uz: "Yosh", topic: "Jobs & Identity" },
+  { kr: "학생", rom: "haksaeng", en: "Student", uz: "Talaba / o'quvchi", topic: "Jobs & Identity" },
+  { kr: "선생님", rom: "seonsaengnim", en: "Teacher", uz: "O'qituvchi", topic: "Jobs & Identity" },
+  { kr: "회사원", rom: "hoesawon", en: "Office worker", uz: "Firma/ofis ishchisi", topic: "Jobs & Identity" },
+  { kr: "의사", rom: "uisa", en: "Doctor", uz: "Shifokor", topic: "Jobs & Identity" },
+  { kr: "공무원", rom: "gongmuwon", en: "Civil servant", uz: "Davlat xizmatchisi", topic: "Jobs & Identity" },
+  { kr: "요리사", rom: "yorisa", en: "Chef / Cook", uz: "Oshpaz", topic: "Jobs & Identity" },
+  { kr: "가수", rom: "gasu", en: "Singer", uz: "Xonanda", topic: "Jobs & Identity" },
+  { kr: "친구", rom: "chingu", en: "Friend", uz: "Do'st", topic: "Jobs & Identity" },
+  { kr: "경찰관", rom: "gyeongchal gwan", en: "Police officer", uz: "Politsiya xodimi", topic: "Jobs & Identity" },
+  { kr: "간호사", rom: "ganhosa", en: "Nurse", uz: "Hamshira", topic: "Jobs & Identity" },
+  { kr: "변호사", rom: "byeonhosa", en: "Lawyer", uz: "Advokat", topic: "Jobs & Identity" },
+  { kr: "은행원", rom: "eunhaengwon", en: "Bank teller", uz: "Bank xodimi", topic: "Jobs & Identity" },
+  { kr: "프로그래머", rom: "peurogeuraemeo", en: "Programmer", uz: "Dasturchi", topic: "Jobs & Identity" },
+
+  // 4. Education
+  { kr: "학교", rom: "hakgyo", en: "School", uz: "Maktab", topic: "Education" },
+  { kr: "대학교", rom: "daehakgyo", en: "University", uz: "Universitet", topic: "Education" },
+  { kr: "교실", rom: "gyosil", en: "Classroom", uz: "Sinf xonasi", topic: "Education" },
+  { kr: "도서관", rom: "doseogwan", en: "Library", uz: "Kutubxona", topic: "Education" },
+  { kr: "책", rom: "chaek", en: "Book", uz: "Kitob", topic: "Education" },
+  { kr: "공책", rom: "gongchaek", en: "Notebook", uz: "Daftar", topic: "Education" },
+  { kr: "연필", rom: "yeonpil", en: "Pencil", uz: "Qalam", topic: "Education" },
+  { kr: "볼펜", rom: "bolpen", en: "Ballpoint pen", uz: "Ruchka", topic: "Education" },
+  { kr: "가방", rom: "gabang", en: "Bag", uz: "Sumka", topic: "Education" },
+  { kr: "지우개", rom: "jiugae", en: "Eraser", uz: "O'chirg'ich", topic: "Education" },
+  { kr: "숙제", rom: "sukje", en: "Homework", uz: "Uy vazifasi", topic: "Education" },
+  { kr: "시험", rom: "siheom", en: "Exam", uz: "Imtihon", topic: "Education" },
+  { kr: "사전", rom: "sajeon", en: "Dictionary", uz: "Lug'at", topic: "Education" },
+  { kr: "칠판", rom: "chilpan", en: "Blackboard", uz: "Sinf doskasi", topic: "Education" },
+  { kr: "학원", rom: "hagwon", en: "Private academy", uz: "O'quv markazi / Kurs", topic: "Education" },
+  { kr: "장학금", rom: "janghakgeum", en: "Scholarship", uz: "Stipendiya / Grant", topic: "Education" },
+
+  // 5. Places & Transport
+  { kr: "집", rom: "jip", en: "House / Home", uz: "Uy", topic: "Places & Transport" },
+  { kr: "식당", rom: "sikdang", en: "Restaurant", uz: "Restoran / Oshxona", topic: "Places & Transport" },
+  { kr: "화장실", rom: "hwajangsil", en: "Restroom", uz: "Hojatxona", topic: "Places & Transport" },
+  { kr: "병원", rom: "byeongwon", en: "Hospital", uz: "Kasalxona", topic: "Places & Transport" },
+  { kr: "은행", rom: "eunhaeng", en: "Bank", uz: "Bank", topic: "Places & Transport" },
+  { kr: "공원", rom: "gongwon", en: "Park", uz: "Park / Istirohat bog'i", topic: "Places & Transport" },
+  { kr: "서점", rom: "seojeom", en: "Bookstore", uz: "Kitob do'koni", topic: "Places & Transport" },
+  { kr: "약국", rom: "yakguk", en: "Pharmacy", uz: "Dorixona", topic: "Places & Transport" },
+  { kr: "지하철역", rom: "jihacheol-yeok", en: "Subway station", uz: "Metro bekati", topic: "Places & Transport" },
+  { kr: "버스 정류장", rom: "beoseu jeongnyujang", en: "Bus stop", uz: "Avtobus bekati", topic: "Places & Transport" },
+  { kr: "공항", rom: "gonghang", en: "Airport", uz: "Aeroport", topic: "Places & Transport" },
+  { kr: "기차역", rom: "gichayeok", en: "Train station", uz: "Vokzal", topic: "Places & Transport" },
+  { kr: "택시", rom: "taeksi", en: "Taxi", uz: "Taksi", topic: "Places & Transport" },
+  { kr: "회사", rom: "hoesa", en: "Company / Office", uz: "Firma / Kompaniya", topic: "Places & Transport" },
+  { kr: "시장", rom: "sijang", en: "Market", uz: "Bozor", topic: "Places & Transport" },
+  { kr: "마트", rom: "mateu", en: "Supermarket", uz: "Supermarket", topic: "Places & Transport" },
+  { kr: "카페", rom: "kape", en: "Cafe", uz: "Kafe", topic: "Places & Transport" },
+  { kr: "호텔", rom: "hotel", en: "Hotel", uz: "Mehmonxona", topic: "Places & Transport" },
+
+  // 6. Time & Calendar
+  { kr: "지금", rom: "jigeum", en: "Now", uz: "Hozir", topic: "Time & Calendar" },
+  { kr: "오늘", rom: "oneul", en: "Today", uz: "Bugun", topic: "Time & Calendar" },
+  { kr: "어제", rom: "eoje", en: "Yesterday", uz: "Kecha", topic: "Time & Calendar" },
+  { kr: "내일", rom: "naeil", en: "Tomorrow", uz: "Ertaga", topic: "Time & Calendar" },
+  { kr: "아침", rom: "achim", en: "Morning / Breakfast", uz: "Ertalab / Nonushta", topic: "Time & Calendar" },
+  { kr: "점심", rom: "jeomsim", en: "Afternoon / Lunch", uz: "Tushlik", topic: "Time & Calendar" },
+  { kr: "저녁", rom: "jeonyeok", en: "Evening / Dinner", uz: "Kechki payt / Kechki ovqat", topic: "Time & Calendar" },
+  { kr: "밤", rom: "bam", en: "Night", uz: "Tun", topic: "Time & Calendar" },
+  { kr: "월요일", rom: "woryoil", en: "Monday", uz: "Dushanba", topic: "Time & Calendar" },
+  { kr: "화요일", rom: "hwayoil", en: "Tuesday", uz: "Seshanba", topic: "Time & Calendar" },
+  { kr: "수요일", rom: "suyoil", en: "Wednesday", uz: "Chorshanba", topic: "Time & Calendar" },
+  { kr: "목요일", rom: "mogyoil", en: "Thursday", uz: "Payshanba", topic: "Time & Calendar" },
+  { kr: "금요일", rom: "geumyoil", en: "Friday", uz: "Juma", topic: "Time & Calendar" },
+  { kr: "토요일", rom: "toyoil", en: "Saturday", uz: "Shanba", topic: "Time & Calendar" },
+  { kr: "일요일", rom: "iryoil", en: "Sunday", uz: "Yakshanba", topic: "Time & Calendar" },
+  { kr: "주말", rom: "jumal", en: "Weekend", uz: "Dam olish kunlari", topic: "Time & Calendar" },
+  { kr: "매일", rom: "maeil", en: "Every day", uz: "Har kuni", topic: "Time & Calendar" },
+  { kr: "시간", rom: "sigan", en: "Time / Hour", uz: "Vaqt / Soat", topic: "Time & Calendar" },
+  { kr: "시", rom: "si", en: "Hour / o'clock", uz: "Soat (vaqt nuqtasi)", topic: "Time & Calendar" },
+  { kr: "분", rom: "bun", en: "Minute", uz: "Daqiqa", topic: "Time & Calendar" },
+
+  // 7. Verbs
+  { kr: "가다", rom: "gada", en: "To go", uz: "Bormoq", topic: "Verbs" },
+  { kr: "오다", rom: "oda", en: "To come", uz: "Kelmoq", topic: "Verbs" },
+  { kr: "먹다", rom: "meokda", en: "To eat", uz: "Yemoq", topic: "Verbs" },
+  { kr: "마시다", rom: "masida", en: "To drink", uz: "Ichmoq", topic: "Verbs" },
+  { kr: "보다", rom: "boda", en: "To see / watch", uz: "Ko'rmoq / Qaramoq", topic: "Verbs" },
+  { kr: "듣다", rom: "deutda", en: "To listen / hear", uz: "Eshitmoq", topic: "Verbs" },
+  { kr: "읽다", rom: "ikda", en: "To read", uz: "O'qimoq", topic: "Verbs" },
+  { kr: "쓰다", rom: "sseuda", en: "To write / use", uz: "Yozmoq / Ishlatmoq", topic: "Verbs" },
+  { kr: "만나다", rom: "mannada", en: "To meet", uz: "Uchrashmoq", topic: "Verbs" },
+  { kr: "말하다", rom: "malhada", en: "To speak / talk", uz: "Gapirmoq", topic: "Verbs" },
+  { kr: "공부하다", rom: "gongbuhada", en: "To study", uz: "Dars qilmoq", topic: "Verbs" },
+  { kr: "일하다", rom: "ilhada", en: "To work", uz: "Ishlamoq", topic: "Verbs" },
+  { kr: "자다", rom: "jada", en: "To sleep", uz: "Uxlamoq", topic: "Verbs" },
+  { kr: "쉬다", rom: "swida", en: "To rest", uz: "Dam olmoq", topic: "Verbs" },
+  { kr: "운동하다", rom: "undonghada", en: "To exercise", uz: "Sport bilan shug'ullanmoq", topic: "Verbs" },
+  { kr: "노래하다", rom: "noraehada", en: "To sing", uz: "Qo'shiq aytmoq", topic: "Verbs" },
+  { kr: "전화하다", rom: "jeonhwahada", en: "To make a phone call", uz: "Telefon qilmoq", topic: "Verbs" },
+  { kr: "요리하다", rom: "yorihada", en: "To cook", uz: "Ovqat pishirmoq", topic: "Verbs" },
+  { kr: "알다", rom: "alda", en: "To know", uz: "Bilmoq", topic: "Verbs" },
+  { kr: "모르다", rom: "moreuda", en: "To not know", uz: "Bilmaslik", topic: "Verbs" },
+  { kr: "사다", rom: "sada", en: "To buy", uz: "Sotib olmoq", topic: "Verbs" },
+  { kr: "팔다", rom: "palda", en: "To sell", uz: "Sotmoq", topic: "Verbs" },
+  { kr: "기다리다", rom: "gidarida", en: "To wait", uz: "Kutmoq", topic: "Verbs" },
+
+  // 8. Adjectives
+  { kr: "크다", rom: "keuda", en: "To be big", uz: "Katta bo'lmoq", topic: "Adjectives" },
+  { kr: "작다", rom: "jakda", en: "To be small", uz: "Kichik bo'lmoq", topic: "Adjectives" },
+  { kr: "많다", rom: "manta", en: "To be many / much", uz: "Ko'p bo'lmoq", topic: "Adjectives" },
+  { kr: "적다", rom: "jeokda", en: "To be little / few", uz: "Kam bo'lmoq", topic: "Adjectives" },
+  { kr: "좋다", rom: "jotta", en: "To be good", uz: "Yaxshi bo'lmoq", topic: "Adjectives" },
+  { kr: "나쁘다", rom: "nappeuda", en: "To be bad", uz: "Yomon bo'lmoq", topic: "Adjectives" },
+  { kr: "바쁘다", rom: "bappeuda", en: "To be busy", uz: "Band bo'lmoq", topic: "Adjectives" },
+  { kr: "재미있다", rom: "jaemiitta", en: "To be interesting", uz: "Qiziqarli bo'lmoq", topic: "Adjectives" },
+  { kr: "재미없다", rom: "jaemieopda", en: "To be boring", uz: "Zerikarli bo'lmoq", topic: "Adjectives" },
+  { kr: "어렵다", rom: "eoryeopda", en: "To be difficult", uz: "Qiyin bo'lmoq", topic: "Adjectives" },
+  { kr: "쉽다", rom: "swipda", en: "To be easy", uz: "Oson bo'lmoq", topic: "Adjectives" },
+  { kr: "예쁘다", rom: "yeppeuda", en: "To be pretty", uz: "Chiroyli bo'lmoq", topic: "Adjectives" },
+  { kr: "멋있다", rom: "meositta", en: "To be cool / handsome", uz: "Kelishgan bo'lmoq", topic: "Adjectives" },
+  { kr: "싸다", rom: "ssada", en: "To be cheap", uz: "Arzon bo'lmoq", topic: "Adjectives" },
+  { kr: "비싸다", rom: "bissada", en: "To be expensive", uz: "Qimmat bo'lmoq", topic: "Adjectives" },
+  { kr: "깨끗하다", rom: "kkaekkeuthada", en: "To be clean", uz: "Toza bo'lmoq", topic: "Adjectives" },
+  { kr: "복잡하다", rom: "bokjaphada", en: "To be crowded", uz: "Tig'iz / Murakkab bo'lmoq", topic: "Adjectives" },
+
+  // 9. Weather & Seasons
+  { kr: "봄", rom: "bom", en: "Spring", uz: "Bahor", topic: "Weather & Seasons" },
+  { kr: "여름", rom: "yeoreum", en: "Summer", uz: "Yoz", topic: "Weather & Seasons" },
+  { kr: "가을", rom: "gaeul", en: "Autumn", uz: "Kuz", topic: "Weather & Seasons" },
+  { kr: "겨울", rom: "gyeoul", en: "Winter", uz: "Qish", topic: "Weather & Seasons" },
+  { kr: "날씨", rom: "nalssi", en: "Weather", uz: "Ob-havo", topic: "Weather & Seasons" },
+  { kr: "비", rom: "bi", en: "Rain", uz: "Yomg'ir", topic: "Weather & Seasons" },
+  { kr: "눈", rom: "nun", en: "Snow", uz: "Qor", topic: "Weather & Seasons" },
+  { kr: "하늘", rom: "haneul", en: "Sky", uz: "Osmon", topic: "Weather & Seasons" },
+  { kr: "따뜻하다", rom: "ttatteuthada", en: "To be warm", uz: "Iliq bo'lmoq", topic: "Weather & Seasons" },
+  { kr: "시원하다", rom: "siwonhada", en: "To be cool", uz: "Salqin bo'lmoq", topic: "Weather & Seasons" },
+  { kr: "덥다", rom: "deopda", en: "To be hot", uz: "Issiq bo'lmoq", topic: "Weather & Seasons" },
+  { kr: "춥다", rom: "chupda", en: "To be cold", uz: "Sovuq bo'lmoq", topic: "Weather & Seasons" },
+  { kr: "구름", rom: "gureum", en: "Cloud", uz: "Bulut", topic: "Weather & Seasons" },
+  { kr: "바람", rom: "baram", en: "Wind", uz: "Shamol", topic: "Weather & Seasons" },
+
+  // 10. Shopping & Food
+  { kr: "물", rom: "mul", en: "Water", uz: "Suv", topic: "Shopping & Food" },
+  { kr: "커피", rom: "keopi", en: "Coffee", uz: "Qahva", topic: "Shopping & Food" },
+  { kr: "빵", rom: "ppang", en: "Bread", uz: "Non", topic: "Shopping & Food" },
+  { kr: "우유", rom: "uyu", en: "Milk", uz: "Sut", topic: "Shopping & Food" }, 
+  { kr: "사과", rom: "sagwa", en: "Apple", uz: "Olma", topic: "Shopping & Food" },
+  { kr: "고기", rom: "gogi", en: "Meat", uz: "Go'sht", topic: "Shopping & Food" },
+  { kr: "얼마", rom: "eolma", en: "How much", uz: "Qancha", topic: "Shopping & Food" },
+  { kr: "돈", rom: "don", en: "Money", uz: "Pul", topic: "Shopping & Food" },
+  { kr: "원", rom: "won", en: "Won", uz: "Von (Koreya pul birligi)", topic: "Shopping & Food" },
+  { kr: "맛있다", rom: "masitta", en: "To be delicious", uz: "Mazali bo'lmoq", topic: "Shopping & Food" },
+  { kr: "맛없다", rom: "madeopda", en: "To be tasteless", uz: "Mazasi yo'q bo'lmoq", topic: "Shopping & Food" },
+  { kr: "주스", rom: "juseu", en: "Juice", uz: "Sharbat", topic: "Shopping & Food" },
+  { kr: "라면", rom: "ramyeon", en: "Ramen", uz: "Tezpishar lapsha", topic: "Shopping & Food" },
+  { kr: "맥주", rom: "maekju", en: "Beer", uz: "Pivo", topic: "Shopping & Food" },
+  { kr: "과자", rom: "gwaja", en: "Snack / Cookies", uz: "Shirinlik / Pechenye", topic: "Shopping & Food" },
+  { kr: "계산서", rom: "gyesanseo", en: "Bill / Receipt", uz: "Chek / Hisob varag'i", topic: "Shopping & Food" },
+
+  // 11. Photo Vocabulary (image_f326fc.jpg)
+  { kr: "말하기", rom: "marhagi", en: "Speaking", uz: "gaplashish", topic: "Photo Vocabulary" },
+  { kr: "어느", rom: "eoneu", en: "Which", uz: "qaysi", topic: "Photo Vocabulary" },
+  { kr: "캐나다", rom: "kaenada", en: "Canada", uz: "Kanada", topic: "Photo Vocabulary" },
+  { kr: "국적", rom: "gukjeok", en: "Nationality", uz: "millat", topic: "Photo Vocabulary" },
+  { kr: "묻다", rom: "mutda", en: "To ask", uz: "so'ramoq", topic: "Photo Vocabulary" },
+  { kr: "인도", rom: "indo", en: "India", uz: "Hindiston", topic: "Photo Vocabulary" },
+  { kr: "직업", rom: "jigeop", en: "Job / Occupation", uz: "kasb", topic: "Photo Vocabulary" },
+  { kr: "아니요", rom: "aniyo", en: "No", uz: "yo'q", topic: "Photo Vocabulary" },
+  { kr: "여러분", rom: "yeoreobun", en: "Everyone / You all", uz: "sizlar/azizlar", topic: "Photo Vocabulary" },
+  { kr: "무엇", rom: "mueot", en: "What", uz: "nima", topic: "Photo Vocabulary" },
+  { kr: "러시아", rom: "reosia", en: "Russia", uz: "Rossiya", topic: "Photo Vocabulary" },
+  { kr: "파키스탄", rom: "pakiseutan", en: "Pakistan", uz: "Pokiston", topic: "Photo Vocabulary" },
+  { kr: "친구", rom: "chingu", en: "Friend", uz: "do'st", topic: "Photo Vocabulary" },
+  { kr: "명함", rom: "myeongham", en: "Business card", uz: "ism karta", topic: "Photo Vocabulary" },
+  { kr: "이름", rom: "ireum", en: "Name", uz: "ism", topic: "Photo Vocabulary" },
+  { kr: "전화번호", rom: "jeonhwabeonho", en: "Phone number", uz: "telefon raqam", topic: "Photo Vocabulary" },
+  { kr: "영어", rom: "yeongo", en: "English language", uz: "ingliz tili", topic: "Photo Vocabulary" }
+];
+
+const topics = ["All", "Greetings", "Countries", "Jobs & Identity", "Education", "Places & Transport", "Time & Calendar", "Verbs", "Adjectives", "Weather & Seasons", "Shopping & Food", "Photo Vocabulary"];
+let activeTopic = "All";
+let flippedCards = new Set();
+
+function renderTabs() {
+  document.getElementById("tabs").innerHTML = topics.map(t =>
+    `<div class="tab ${t === activeTopic ? 'active' : ''}" onclick="setTopic('${t}')">${t}</div>`
+  ).join('');
+}
+
+function setTopic(t) {
+  activeTopic = t;
+  renderTabs();
+  renderGrid();
+}
+
+function speakKorean(text, e) {
+  e.stopPropagation(); 
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel(); 
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = 'ko-KR';
+    utterance.rate = 0.85; 
+    window.speechSynthesis.speak(utterance);
+  }
+}
+
+function handleCardFlip(container, cardKey) {
+  container.classList.toggle('flipped');
+  if (container.classList.contains('flipped')) {
+    flippedCards.add(cardKey);
+  } else {
+    flippedCards.delete(cardKey);
+  }
+  updateProgress();
+}
+
+function updateProgress() {
+  const total = vocab.length;
+  const current = flippedCards.size;
+  document.getElementById("progress-stats").innerText = `${current}/${total}`;
+  const percentage = total > 0 ? (current / total) * 100 : 0;
+  document.getElementById("progress-fill").style.width = `${percentage}%`;
+}
+
+function renderGrid() {
+  const q = document.getElementById("search").value.toLowerCase();
+  
+  const filtered = vocab.filter(v => {
+    const matchTopic = activeTopic === "All" || v.topic === activeTopic;
+    const matchSearch = !q || v.kr.includes(q) || v.rom.includes(q) || v.uz.toLowerCase().includes(q) || v.en.toLowerCase().includes(q);
+    return matchTopic && matchSearch;
+  });
+
+  const grid = document.getElementById("grid");
+  const stats = document.getElementById("stats");
+  stats.innerHTML = `Showing <span>${filtered.length}</span> vocabulary items`;
+
+  if (!filtered.length) {
+    grid.innerHTML = `<div class="empty" style="grid-column:1/-1">No words found matching your search 🔎😅</div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map((v, i) => {
+    const themeColor = topicColors[v.topic] || '#fff';
+    const cardKey = `${v.kr}-${v.topic}`; 
+    const isAlreadyFlipped = flippedCards.has(cardKey) ? 'flipped' : '';
+
+    return `
+      <div class="card-container ${isAlreadyFlipped}" onclick="handleCardFlip(this, '${cardKey}')">
+        <div class="card-inner">
+          <div class="card-front" style="--color-theme: ${themeColor}">
+            <div class="topic-badge" style="color:${themeColor}">${v.topic}</div>
+            <div class="korean">${v.kr}</div>
+            <div class="hint-click">click →</div>
+          </div>
+          <div class="card-back" style="--color-theme: ${themeColor}">
+            <div>
+              <div class="romanize">[${v.rom}]</div>
+              <div class="meaning-en">🇬🇧 ${v.en}</div>
+              <div class="meaning-uz">🇺🇿 ${v.uz}</div>
+            </div>
+            <button class="sound-btn" onclick="speakKorean('${v.kr}', event)" title="Listen Pronunciation">🔊</button>
+            <div class="topic-badge" style="background:rgba(255,255,255,0.03); color:var(--muted); font-size:8px;">${v.topic}</div>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+document.getElementById("search").addEventListener("input", renderGrid);
+
+function checkStreak() {
+  let streak = localStorage.getItem('snu_streak') || 1;
+  document.getElementById("streak-count").innerText = streak;
+}
+
+checkStreak();
+renderTabs();
+renderGrid();
+updateProgress();
+</script>
+</body>
+</html>
